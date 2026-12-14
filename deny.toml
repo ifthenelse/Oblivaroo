@@ -9,3 +9,9 @@ wildcards = "deny"
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+
+# SQLite ("blessing") and libtomcrypt (WTFPL) are public-domain-style licences,
+# accepted only for the bundled SQLCipher sources.
+[[licenses.exceptions]]
+crate = "sqlcipher-src"
+allow = ["blessing", "WTFPL"]
