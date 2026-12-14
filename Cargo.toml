@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/domain", "crates/vault", "crates/catalog", "crates/cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/ifthenelse/Oblivaroo"
+rust-version = "1.80"
+
+[workspace.dependencies]
+clap = { version = "4", features = ["derive"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
