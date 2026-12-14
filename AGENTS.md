@@ -27,3 +27,17 @@ Do not ask before pushing a branch or opening a PR: just do it (owner's standing
 
 ## Hand-off
 Summarise what changed and why, which checks you ran with their result, and any open risk or follow-up.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues for `ifthenelse/oblivaroo` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` plus `docs/adr/` at the repo root. See `docs/agents/domain.md`.
