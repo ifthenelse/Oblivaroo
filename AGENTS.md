@@ -22,7 +22,8 @@
 
 ## Approval boundaries
 Ask the user before: adding or upgrading a dependency, changing CI/CD or infrastructure, changing a data
-schema or public contract, deleting files, touching secrets or credentials, pushing or opening a PR.
+schema or public contract, deleting files, touching secrets or credentials.
+Do not ask before pushing a branch or opening a PR: just do it (owner's standing instruction).
 
 ## Hand-off
 Summarise what changed and why, which checks you ran with their result, and any open risk or follow-up.
