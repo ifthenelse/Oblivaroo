@@ -1,0 +1,15 @@
+# Synthetic example for tests and docs. Not a real broker.
+id: example-broker
+name: Example Broker
+jurisdictions: [EU, IT]
+methods:
+  - type: email
+    address: privacy@example.com
+  - type: web_form
+    url: https://privacy.example.com/optout
+legal_basis: gdpr_art_17
+response_deadline_days: 30
+provenance:
+  source_url: https://example.com/privacy
+  licence_spdx: CC0-1.0
+  retrieved_on: "2026-12-15"
