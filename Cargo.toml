@@ -14,3 +14,9 @@ clap = { version = "4", features = ["derive"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+
+# Argon2 is unusably slow unoptimized; keep it fast in dev and test builds.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
