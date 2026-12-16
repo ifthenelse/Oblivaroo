@@ -339,6 +339,11 @@ name = "oblivaroo-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
+ "oblivaroo-catalog",
+ "oblivaroo-domain",
+ "oblivaroo-vault",
+ "secrecy",
+ "tempfile",
 ]
 
 [[package]]
