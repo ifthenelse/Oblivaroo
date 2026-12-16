@@ -15,7 +15,8 @@ fn run(vault: &Path, pass: &str, args: &[&str]) -> Output {
         .stderr(Stdio::piped())
         .spawn()
         .unwrap();
-    writeln!(child.stdin.take().unwrap(), "{pass}").unwrap();
+    // Some subcommands exit without reading stdin; a broken pipe is fine.
+    let _ = writeln!(child.stdin.take().unwrap(), "{pass}");
     child.wait_with_output().unwrap()
 }
 
