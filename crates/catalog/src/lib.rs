@@ -1,1 +1,5 @@
-//! Oblivaroo catalog crate. Populated in later v0.1 tasks.
+//! Broker catalogue: declarative YAML playbooks with mandatory provenance.
+
+mod playbook;
+
+pub use playbook::{Catalog, CatalogError, LegalBasis, Method, Playbook, Provenance};

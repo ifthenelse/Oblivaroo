@@ -10,7 +10,7 @@ repository = "https://github.com/ifthenelse/Oblivaroo"
 rust-version = "1.80"
 
 [workspace.dependencies]
-clap = { version = "4", features = ["derive"] }
+clap = { version = "4", features = ["derive", "env"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
