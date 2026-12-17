@@ -25,6 +25,11 @@ Ask the user before: adding or upgrading a dependency, changing CI/CD or infrast
 schema or public contract, deleting files, touching secrets or credentials.
 Do not ask before pushing a branch or opening a PR: just do it (owner's standing instruction).
 
+## Pull requests
+- Keep fixing the PR until all its non-skipped checks pass. Never skip, disable or weaken a test to get green.
+- Merge with Squash + merge only.
+- After the merge, delete the branch automatically, both remote and local.
+
 ## Hand-off
 Summarise what changed and why, which checks you ran with their result, and any open risk or follow-up.
 
