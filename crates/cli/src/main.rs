@@ -1,4 +1,4 @@
-use std::io::BufRead;
+use std::io::{BufRead, IsTerminal};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -110,8 +110,19 @@ fn passphrase(from_stdin: bool) -> Result<SecretString, Failure> {
             .map_err(|e| invalid(e.to_string()))?;
         line.trim_end_matches(['\r', '\n']).to_owned()
     } else {
-        std::env::var("OBLIVAROO_PASSPHRASE")
-            .map_err(|_| invalid("set OBLIVAROO_PASSPHRASE or pass --passphrase-stdin"))?
+        match std::env::var("OBLIVAROO_PASSPHRASE") {
+            Ok(v) => v,
+            // Interactive terminal: prompt without echo.
+            Err(_) if std::io::stdin().is_terminal() => {
+                rpassword::prompt_password("Vault passphrase: ")
+                    .map_err(|e| invalid(e.to_string()))?
+            }
+            Err(_) => {
+                return Err(invalid(
+                    "set OBLIVAROO_PASSPHRASE or pass --passphrase-stdin",
+                ))
+            }
+        }
     };
     if raw.is_empty() {
         return Err(invalid("passphrase must not be empty"));
